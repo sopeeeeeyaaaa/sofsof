@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills — Sofia Bianca Rivera</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .skills-hero {
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 40%, rgba(139,47,201,0.13) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 85% 70%, rgba(194,24,91,0.09) 0%, transparent 55%),
+      #FDFAFF;
+    padding: 80px 48px 60px;
+    max-width: var(--lapad-max);
+    margin: 0 auto;
+  }
+  .skills-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--kulay-pangunahin);
+    margin-bottom: 18px;
+  }
+  .skills-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--kulay-pangunahin);
+  }
+  .skills-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 300;
+    color: var(--itim);
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    margin-bottom: 18px;
+  }
+  .skills-headline em { font-style: italic; color: var(--kulay-pangunahin); }
+  .skills-subtext { font-size: 0.95rem; color: var(--abo); max-width: 500px; line-height: 1.8; }
+
+  .skills-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 48px;
+    max-width: var(--lapad-max);
+    margin: 0 auto 40px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    padding: 9px 22px;
+    border-radius: 2px;
+    border: 1.5px solid rgba(139,47,201,0.2);
+    background: transparent;
+    color: var(--abo);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: linear-gradient(135deg, var(--kulay-pangunahin), var(--rosas));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(139,47,201,0.3);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+    padding: 0 48px 80px;
+    max-width: var(--lapad-max);
+    margin: 0 auto;
+  }
+  .skill-card {
+    background: var(--puti);
+    border: 1px solid rgba(139,47,201,0.1);
+    border-radius: 8px;
+    padding: 28px 26px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: 0 2px 20px rgba(139,47,201,0.05);
+    display: none;
+  }
+  .skill-card.visible {
+    display: block;
+    animation: cardReveal 0.45s ease both;
+  }
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--kulay-pangunahin), var(--rosas));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .skill-card:hover::after { transform: scaleX(1); }
+  .skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 45px rgba(139,47,201,0.14);
+    border-color: rgba(139,47,201,0.18);
+  }
+  .skill-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(139,47,201,0.1), rgba(194,24,91,0.08));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+  }
+  .skill-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--plum-malalim);
+    margin-bottom: 6px;
+  }
+  .skill-desc { font-size: 0.82rem; color: var(--abo); line-height: 1.7; }
+
+  @media (max-width: 768px) {
+    .skills-hero { padding: 60px 24px 40px; }
+    .skills-tabs { padding: 0 24px; }
+    .skills-grid { padding: 0 24px 60px; grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-btn">
+  <div class="container">Sofia Bianca Rivera</div>
+  <input type="checkbox" id="toggle" class="menu-toggle">
+  <label for="toggle" class="hamburger">
+    <span></span><span></span><span></span>
+  </label>
+  <div class="menu">
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="skill.html">Skills</a>
+    <a href="gallery.html">Gallery</a><a href="bucket.html">Bucket List</a>
+    <a href="tree.html">Family</a><a href="achievements.html">Achievements</a>
+    <a href="hobbies.html">Hobbies</a><a href="favorites.html">Favorites</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="skills-hero">
+  <p class="skills-eyebrow">What I Bring</p>
+  <h1 class="skills-headline">My Skills &amp;<br><em>Competencies</em></h1>
+  <p class="skills-subtext">A snapshot of the abilities I've built through school, work, and everyday life. Click a category below to filter.</p>
+</div>
+
+<!-- Tabs -->
+<div class="skills-tabs">
+  <button class="tab-btn active" data-filter="all">All Skills</button>
+  <button class="tab-btn" data-filter="personal">Personal</button>
+  <button class="tab-btn" data-filter="technical">Technical</button>
+  <button class="tab-btn" data-filter="creative">Creative</button>
+</div>
+
+<!-- Skills Grid
+     HOW TO EDIT: change data-name, data-pct (number), data-icon (emoji), data-desc, data-cat
+     Categories: personal | technical | creative
+-->
+<div class="skills-grid" id="skillsGrid">
+
+  <!-- PERSONAL -->
+  <div class="skill-card visible" data-cat="personal" data-name="Communication"       data-pct="85" data-icon="💬" data-desc="Expressing ideas clearly and listening actively in any situation."></div>
+  <div class="skill-card visible" data-cat="personal" data-name="Time Management"     data-pct="80" data-icon="⏱️" data-desc="Juggling school, work, and personal life without dropping the ball."></div>
+  <div class="skill-card visible" data-cat="personal" data-name="Teamwork"            data-pct="90" data-icon="🤝" data-desc="Collaborating with others and lifting the team toward shared goals."></div>
+  <div class="skill-card visible" data-cat="personal" data-name="Problem Solving"     data-pct="75" data-icon="🧩" data-desc="Breaking down complex challenges into clear, actionable steps."></div>
+  <div class="skill-card visible" data-cat="personal" data-name="Adaptability"        data-pct="88" data-icon="🌱" data-desc="Staying composed and effective when plans change or pressure rises."></div>
+  <div class="skill-card visible" data-cat="personal" data-name="Leadership"          data-pct="70" data-icon="🌟" data-desc="Guiding others with empathy and motivating them to do their best."></div>
+  <div class="skill-card visible" data-cat="personal" data-name="Resilience"          data-pct="92" data-icon="🔥" data-desc="Bouncing back from setbacks and keeping a positive outlook."></div>
+
+  <!-- TECHNICAL -->
+  <div class="skill-card visible" data-cat="technical" data-name="Microsoft Office"   data-pct="78" data-icon="📊" data-desc="Proficient in Word, Excel, and PowerPoint for school and work tasks."></div>
+  <div class="skill-card visible" data-cat="technical" data-name="HTML & CSS"         data-pct="65" data-icon="💻" data-desc="Building and styling basic web pages — like this portfolio!"></div>
+  <div class="skill-card visible" data-cat="technical" data-name="Data Entry"         data-pct="85" data-icon="⌨️" data-desc="Accurate and efficient data encoding for office and admin tasks."></div>
+  <div class="skill-card visible" data-cat="technical" data-name="Research Skills"    data-pct="80" data-icon="🔍" data-desc="Finding reliable sources and synthesizing information effectively."></div>
+
+  <!-- CREATIVE -->
+  <div class="skill-card visible" data-cat="creative" data-name="Photography"         data-pct="72" data-icon="📷" data-desc="Capturing genuine moments and telling stories through images."></div>
+  <div class="skill-card visible" data-cat="creative" data-name="Graphic Design"      data-pct="60" data-icon="🎨" data-desc="Creating simple layouts and visuals for school projects and posts."></div>
+  <div class="skill-card visible" data-cat="creative" data-name="Storytelling"        data-pct="82" data-icon="📖" data-desc="Weaving personal experiences into compelling narratives."></div>
+  <div class="skill-card visible" data-cat="creative" data-name="Dancing"             data-pct="76" data-icon="💃" data-desc="Moving with rhythm and expression — a lifelong creative outlet."></div>
+
+</div>
+
+<script>
+  // Build each card from data-* attributes
+  document.querySelectorAll('.skill-card').forEach(card => {
+    const name = card.dataset.name;
+    const icon = card.dataset.icon;
+    const desc = card.dataset.desc;
+
+    card.innerHTML = `
+      <div class="skill-icon">${icon}</div>
+      <div class="skill-name">${name}</div>
+      <div class="skill-desc">${desc}</div>
+    `;
+  });
+
+  // Tab filtering
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      let delay = 0;
+      document.querySelectorAll('.skill-card').forEach(card => {
+        const match = filter === 'all' || card.dataset.cat === filter;
+        card.classList.toggle('visible', match);
+        if (match) card.style.animationDelay = (delay++ * 0.05) + 's';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
